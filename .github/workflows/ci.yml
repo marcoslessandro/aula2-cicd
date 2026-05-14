@@ -1,0 +1,22 @@
+name: Pipeline de CI
+
+on: [push]
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Instalar Dependencias
+        run: |
+          pip install fastapi uvicorn pytest httpx pydantic
+
+      - name: Executar Testes Unitarios
+        run: |
+          pytest test_main.py
